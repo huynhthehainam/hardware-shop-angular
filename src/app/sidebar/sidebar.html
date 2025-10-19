@@ -1,0 +1,52 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav class="sidenav" mode="side" opened="true" [class.collapsed]="!isSidebarOpen">
+    <mat-toolbar color="primary" class="sidebar-header">
+      <button mat-icon-button (click)="toggleSidebar()">
+        <mat-icon>{{ isSidebarOpen ? 'chevron_left' : 'chevron_right' }}</mat-icon>
+      </button>
+      <span *ngIf="isSidebarOpen" class="sidebar-title">Menu</span>
+    </mat-toolbar>
+
+    <mat-nav-list>
+      <ng-container *ngFor="let item of sidebarItems">
+        <a mat-list-item [routerLink]="item.route" routerLinkActive="active-link" *ngIf="!item.children">
+          <div class="menu-item-content">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span *ngIf="isSidebarOpen">{{ item.label }}</span>
+          </div>
+        </a>
+
+        <mat-expansion-panel *ngIf="item.children" [disabled]="!isSidebarOpen"
+          [ngClass]="{ 'active-parent': isParentActive(item) }">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <div class="menu-item-content">
+                <mat-icon>{{ item.icon }}</mat-icon>
+                <span *ngIf="isSidebarOpen">{{ item.label }}</span>
+              </div>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-nav-list *ngIf="isSidebarOpen">
+            <a mat-list-item *ngFor="let child of item.children" [routerLink]="child.route"
+              routerLinkActive="active-link">
+              <div class="menu-item-content">
+                <mat-icon>{{ child.icon }}</mat-icon>
+                <span>{{ child.label }}</span>
+              </div>
+            </a>
+          </mat-nav-list>
+        </mat-expansion-panel>
+      </ng-container>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content [ngClass]="{'main-content': true , 'expanded-content': !isSidebarOpen}">
+    <mat-toolbar color="primary" class="main-toolbar">
+      <span>{{ pageTitle }}</span>
+    </mat-toolbar>
+
+    <div style="padding: 16px;">
+      <ng-content></ng-content>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

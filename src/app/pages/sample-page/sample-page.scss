@@ -1,0 +1,13 @@
+.sample-page {
+  padding: 16px;
+
+  h1 {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--primary, #1976d2);
+    text-decoration: none;
+  }
+}

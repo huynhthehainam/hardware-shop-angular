@@ -1,0 +1,9 @@
+<!doctype html>
+<html>
+  <body>
+    <script>
+      // Keycloak silent SSO helper — posts the iframe URL back to the parent window
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>
