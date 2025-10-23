@@ -52,7 +52,23 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ]
+            },
+            "staging": {
+              "optimization": true,
+              "sourceMap": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.staging.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -67,6 +83,9 @@
           "configurations": {
             "production": {
               "buildTarget": "hardware-shop-angular:build:production"
+            },
+            "staging": {
+              "buildTarget": "hardware-shop-angular:build:staging"
             },
             "development": {
               "buildTarget": "hardware-shop-angular:build:development"

@@ -5,7 +5,7 @@ import { routes } from './app.routes';
 import { createInterceptorCondition, INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG, IncludeBearerTokenCondition, includeBearerTokenInterceptor, provideKeycloak } from 'keycloak-angular';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 const localhostCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
-  urlPattern: /^(http:\/\/localhost:8081)(\/.*)?$/i // Match URLs starting with http://localhost:8081
+  urlPattern: /^(http:\/\/localhost:5068)(\/.*)?$/i // Match URLs starting with http://localhost:8081
 });
 export const appConfig: ApplicationConfig = {
   providers: [
